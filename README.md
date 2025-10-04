@@ -156,6 +156,39 @@ If you see other errors:
 - **Ubuntu/Linux**: Tested on Ubuntu 20.04+ and most Linux distros  
 - **macOS**: Native support with proper window management
 
+## 🎨 Latest UI/UX Enhancements
+
+**Free-Cluely now features a completely redesigned, production-ready interface!**
+
+### **Modern Glassmorphism Design**
+- Beautiful frosted-glass effects across all UI components
+- Professional, semi-transparent interfaces with blur effects
+- Smooth animations and visual feedback
+
+### **Professional Icon System**
+- Replaced all emoji icons with crisp vector icons (Lucide React)
+- Consistent sizing and professional appearance
+- Better accessibility and scalability
+
+### **Enhanced Chat Interface**
+- **Ask/Act Toggle**: Switch between normal chat and computer-use agent mode
+- **Reset Button**: Start fresh conversations with one click
+- **Stop Button**: Interrupt AI responses or command execution
+- **Markdown Support**: Rich text formatting in all messages
+
+### **Draggable Modals**
+- Move modals anywhere on screen
+- Multiple audio output windows
+- Individual close buttons on each modal
+- Smooth drag interactions
+
+### **Hidden Scrollbars**
+- Cleaner interface with invisible scrollbars
+- Full scroll functionality maintained
+- More screen space for content
+
+📖 **See [ENHANCEMENTS.md](./ENHANCEMENTS.md) for complete documentation of all new features**
+
 ## Key Features
 
 ### **Invisible AI Assistant**

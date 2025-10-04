@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Cloud, Home, RefreshCw, CheckCircle, XCircle, Loader2, Lightbulb } from 'lucide-react';
 
 interface ModelConfig {
   provider: "ollama" | "gemini";
@@ -102,12 +103,12 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onModelChange, onChatOpen
     }
   };
 
-  const getStatusColor = () => {
+  const getStatusIcon = () => {
     switch (connectionStatus) {
-      case 'testing': return 'text-yellow-600';
-      case 'success': return 'text-green-600';
-      case 'error': return 'text-red-600';
-      default: return 'text-gray-600';
+      case 'testing': return <Loader2 size={14} className="animate-spin text-yellow-600" />;
+      case 'success': return <CheckCircle size={14} className="text-green-600" />;
+      case 'error': return <XCircle size={14} className="text-red-600" />;
+      default: return null;
     }
   };
 
@@ -122,25 +123,32 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onModelChange, onChatOpen
 
   if (isLoading) {
     return (
-      <div className="p-4 bg-white/20 backdrop-blur-md rounded-lg border border-white/30">
-        <div className="animate-pulse text-sm text-gray-600">Loading model configuration...</div>
+      <div className="p-4 liquid-glass rounded-lg">
+        <div className="animate-pulse text-sm text-gray-600 flex items-center gap-2">
+          <Loader2 size={16} className="animate-spin" />
+          Loading model configuration...
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 bg-white/20 backdrop-blur-md rounded-lg border border-white/30 space-y-4">
+    <div className="p-4 liquid-glass rounded-lg space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-gray-800">AI Model Selection</h3>
-        <div className={`text-xs ${getStatusColor()}`}>
-          {getStatusText()}
+        <div className="text-xs flex items-center gap-1">
+          {getStatusIcon()}
+          <span className={connectionStatus === 'error' ? 'text-red-600' : 'text-gray-600'}>
+            {getStatusText()}
+          </span>
         </div>
       </div>
 
       {/* Current Status */}
       {currentConfig && (
-        <div className="text-xs text-gray-600 bg-white/40 p-2 rounded">
-          Current: {currentConfig.provider === 'ollama' ? '🏠' : '☁️'} {currentConfig.model}
+        <div className="text-xs text-gray-600 bg-white/40 p-2 rounded flex items-center gap-2">
+          {currentConfig.provider === 'ollama' ? <Home size={14} /> : <Cloud size={14} />}
+          <span>Current: {currentConfig.model}</span>
         </div>
       )}
 
@@ -150,23 +158,25 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onModelChange, onChatOpen
         <div className="flex gap-2">
           <button
             onClick={() => setSelectedProvider('gemini')}
-            className={`flex-1 px-3 py-2 rounded text-xs transition-all ${
+            className={`flex-1 px-3 py-2 rounded text-xs transition-all flex items-center justify-center gap-2 ${
               selectedProvider === 'gemini'
                 ? 'bg-blue-500 text-white shadow-md'
                 : 'bg-white/40 text-gray-700 hover:bg-white/60'
             }`}
           >
-            ☁️ Gemini (Cloud)
+            <Cloud size={14} />
+            Gemini (Cloud)
           </button>
           <button
             onClick={() => setSelectedProvider('ollama')}
-            className={`flex-1 px-3 py-2 rounded text-xs transition-all ${
+            className={`flex-1 px-3 py-2 rounded text-xs transition-all flex items-center justify-center gap-2 ${
               selectedProvider === 'ollama'
                 ? 'bg-green-500 text-white shadow-md'
                 : 'bg-white/40 text-gray-700 hover:bg-white/60'
             }`}
           >
-            🏠 Ollama (Local)
+            <Home size={14} />
+            Ollama (Local)
           </button>
         </div>
       </div>
@@ -200,10 +210,10 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onModelChange, onChatOpen
               <label className="text-xs font-medium text-gray-700">Model</label>
               <button
                 onClick={loadOllamaModels}
-                className="px-2 py-1 text-xs bg-white/60 hover:bg-white/80 rounded transition-all"
+                className="px-2 py-1 text-xs bg-white/60 hover:bg-white/80 rounded transition-all flex items-center gap-1"
                 title="Refresh models"
               >
-                🔄
+                <RefreshCw size={12} />
               </button>
             </div>
             
@@ -233,8 +243,9 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onModelChange, onChatOpen
         <button
           onClick={handleProviderSwitch}
           disabled={connectionStatus === 'testing'}
-          className="flex-1 px-3 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white text-xs rounded transition-all shadow-md"
+          className="flex-1 px-3 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white text-xs rounded transition-all shadow-md flex items-center justify-center gap-2"
         >
+          {connectionStatus === 'testing' && <Loader2 size={14} className="animate-spin" />}
           {connectionStatus === 'testing' ? 'Switching...' : 'Apply Changes'}
         </button>
         
@@ -249,8 +260,14 @@ const ModelSelector: React.FC<ModelSelectorProps> = ({ onModelChange, onChatOpen
 
       {/* Help text */}
       <div className="text-xs text-gray-600 space-y-1">
-        <div>💡 <strong>Gemini:</strong> Fast, cloud-based, requires API key</div>
-        <div>💡 <strong>Ollama:</strong> Private, local, requires Ollama installation</div>
+        <div className="flex items-center gap-2">
+          <Lightbulb size={12} />
+          <span><strong>Gemini:</strong> Fast, cloud-based, requires API key</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Lightbulb size={12} />
+          <span><strong>Ollama:</strong> Private, local, requires Ollama installation</span>
+        </div>
       </div>
     </div>
   );

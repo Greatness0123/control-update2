@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react"
-import { IoLogOutOutline } from "react-icons/io5"
+import { LogOut, HelpCircle } from "lucide-react"
 
 interface SolutionCommandsProps {
   extraScreenshots: any[]
@@ -17,7 +17,7 @@ const SolutionCommands: React.FC<SolutionCommandsProps> = ({
     if (onTooltipVisibilityChange) {
       let tooltipHeight = 0
       if (tooltipRef.current && isTooltipVisible) {
-        tooltipHeight = tooltipRef.current.offsetHeight + 10 // Adjust if necessary
+        tooltipHeight = tooltipRef.current.offsetHeight + 10
       }
       onTooltipVisibilityChange(isTooltipVisible, tooltipHeight)
     }
@@ -34,7 +34,7 @@ const SolutionCommands: React.FC<SolutionCommandsProps> = ({
   return (
     <div>
       <div className="pt-2 w-fit">
-        <div className="text-xs text-white/90 backdrop-blur-md bg-black/60 rounded-lg py-2 px-4 flex items-center justify-center gap-4">
+        <div className="text-xs text-white/90 liquid-glass-bar py-2 px-4 flex items-center justify-center gap-4">
           {/* Show/Hide */}
           <div className="flex items-center gap-2 whitespace-nowrap">
             <span className="text-[11px] leading-none">Show/Hide</span>
@@ -97,9 +97,8 @@ const SolutionCommands: React.FC<SolutionCommandsProps> = ({
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            {/* Question mark circle */}
             <div className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm transition-colors flex items-center justify-center cursor-help z-10">
-              <span className="text-xs text-white/70">?</span>
+              <HelpCircle size={14} className="text-white/70" />
             </div>
 
             {/* Tooltip Content */}
@@ -110,7 +109,6 @@ const SolutionCommands: React.FC<SolutionCommandsProps> = ({
                 style={{ zIndex: 100 }}
               >
                 <div className="p-3 text-xs bg-black/80 backdrop-blur-md rounded-lg border border-white/10 text-white/90 shadow-lg">
-                  {/* Tooltip content */}
                   <div className="space-y-4">
                     <h3 className="font-medium whitespace-nowrap">
                       Keyboard Shortcuts
@@ -198,13 +196,16 @@ const SolutionCommands: React.FC<SolutionCommandsProps> = ({
             )}
           </div>
 
+          {/* Separator */}
+          <div className="mx-2 h-4 w-px bg-white/20" />
+
           {/* Sign Out Button */}
           <button
             className="text-red-500/70 hover:text-red-500/90 transition-colors hover:cursor-pointer"
             title="Sign Out"
             onClick={() => window.electronAPI.quitApp()}
           >
-            <IoLogOutOutline className="w-4 h-4" />
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </div>
